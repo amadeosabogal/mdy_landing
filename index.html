@@ -257,7 +257,8 @@
                 <!-- Logo -->
                 <div class="flex items-center">
                     <a href="#">
-                        <img src="./assets/image.png" alt="MDY Contact Center & BPO" class="h-10 w-auto object-contain" />
+                        <img src="./assets/image.png" alt="MDY Contact Center & BPO"
+                            class="h-14 w-auto object-contain" />
                     </a>
                 </div>
 
@@ -295,7 +296,7 @@
             class="fixed inset-0 bg-white z-[60] transition-transform duration-500 ease-in-out translate-x-full">
             <div class="container mx-auto px-6 py-8 h-full flex flex-col">
                 <div class="flex justify-between items-center mb-12">
-                    <img src="./assets/image.png" alt="MDY Contact Center & BPO" class="h-12 w-auto object-contain" />
+                    <img src="./assets/image.png" alt="MDY Contact Center & BPO" class="h-16 w-auto object-contain" />
                     <button id="close-menu-btn"
                         class="w-12 h-12 bg-mdy-green flex items-center justify-center rounded hover:bg-mdy-green-dark transition-colors">
                         <i class="fas fa-times text-white text-2xl"></i>
@@ -344,12 +345,13 @@
                     <!-- Main Headlines -->
                     <h1
                         class="text-slate-900 text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight tracking-tight font-heading">
-                        Transformamos operaciones.<br>
-                        <span class="text-mdy-green">Impulsamos resultados.</span>
+                        Operación integrada humano IA en tu<br>Contact Center<br>
+                        <span class="text-mdy-green text-3xl md:text-4xl lg:text-5xl">Menos costos, más
+                            resultados</span>
                     </h1>
 
                     <p class="text-slate-600 text-lg leading-relaxed max-w-2xl mb-8">
-                        Desde México y Perú, ayudamos a empresas líderes a optimizar sus operaciones mediante talento
+                        Ayudamos a empresas líderes de Latinoamérica a optimizar sus operaciónes mediante talento
                         especializado, tecnología e Inteligencia Artificial.
                     </p>
 
@@ -400,7 +402,7 @@
                             </div>
                             <div>
                                 <p class="text-slate-700 text-base leading-relaxed">
-                                    Nuestra operación en México y Perú permite generar hasta un <span
+                                    Nuestra operación en Latinoamérica (México y Perú) permite generar hasta un <span
                                         class="font-bold text-mdy-green">40% de optimización</span> en el costo por
                                     posición
                                     o valor hora.
@@ -483,6 +485,13 @@
                                     <i class="fas fa-check"></i>
                                 </span>
                                 <span>Monitoreo de calidad y CSAT continuo</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-slate-700">
+                                <span
+                                    class="w-5 h-5 rounded-full bg-emerald-100 text-mdy-green flex items-center justify-center flex-shrink-0 text-xs">
+                                    <i class="fas fa-check"></i>
+                                </span>
+                                <span>Sistema de reportería y forecast en tiempo real</span>
                             </li>
                         </ul>
                         <button
@@ -1137,40 +1146,40 @@
                ========================================= */
             const featuresMarquee = document.getElementById('features-marquee');
             const featuresHTML = `
-                <div class="flex flex-col items-center p-4 relative group lg:border-r lg:border-slate-100 last:border-0">
-                    <div class="w-16 h-16 rounded-full bg-emerald-50 text-mdy-green flex items-center justify-center mb-6 group-hover:bg-mdy-green group-hover:text-white transition-all duration-300 shadow-sm border border-emerald-100/30 transform group-hover:scale-110">
-                        <i class="fas fa-users text-2xl"></i>
-                    </div>
-                    <h3 class="text-slate-800 font-heading font-extrabold text-base uppercase mb-3 tracking-wider">Talento Especializado</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed max-w-[200px]">Equipos bilingües con experiencia en industrias líderes y altos estándares de desempeño.</p>
-                </div>
-                <div class="flex flex-col items-center p-4 relative group lg:border-r lg:border-slate-100 last:border-0">
-                    <div class="w-16 h-16 rounded-full bg-emerald-50 text-mdy-green flex items-center justify-center mb-6 group-hover:bg-mdy-green group-hover:text-white transition-all duration-300 shadow-sm border border-emerald-100/30 transform group-hover:scale-110">
-                        <i class="fas fa-award text-2xl"></i>
-                    </div>
-                    <h3 class="text-slate-800 font-heading font-extrabold text-base uppercase mb-3 tracking-wider">Calidad Garantizada</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed max-w-[200px]">Procesos certificados y monitoreo continuo para asegurar resultados consistentes.</p>
-                </div>
-                <div class="flex flex-col items-center p-4 relative group lg:border-r lg:border-slate-100 last:border-0">
-                    <div class="w-16 h-16 rounded-full bg-emerald-50 text-mdy-green flex items-center justify-center mb-6 group-hover:bg-mdy-green group-hover:text-white transition-all duration-300 shadow-sm border border-emerald-100/30 transform group-hover:scale-110">
+                 <div class="flex flex-col items-center p-6 bg-emerald-50 rounded-2xl shadow-sm border border-emerald-100 mx-2 relative group transition-all hover:shadow-md hover:-translate-y-1">
+                    <div class="w-16 h-16 rounded-full bg-white text-mdy-green flex items-center justify-center mb-6 group-hover:bg-mdy-green group-hover:text-white transition-all duration-300 shadow-sm border border-emerald-100/30 transform group-hover:scale-110">
                         <i class="fas fa-microchip text-2xl"></i>
                     </div>
-                    <h3 class="text-slate-800 font-heading font-extrabold text-base uppercase mb-3 tracking-wider">Tecnología e IA</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed max-w-[200px]">Herramientas avanzadas que aumentan la eficiencia, la precisión y la experiencia del cliente.</p>
+                    <h3 class="text-slate-800 font-heading font-extrabold text-base uppercase mb-3 tracking-wider text-center">Tecnología e IA</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed max-w-[200px] text-center">Herramientas avanzadas que aumentan la eficiencia, la precisión y la experiencia del cliente.</p>
                 </div>
-                <div class="flex flex-col items-center p-4 relative group lg:border-r lg:border-slate-100 last:border-0">
-                    <div class="w-16 h-16 rounded-full bg-emerald-50 text-mdy-green flex items-center justify-center mb-6 group-hover:bg-mdy-green group-hover:text-white transition-all duration-300 shadow-sm border border-emerald-100/30 transform group-hover:scale-110">
+                <div class="flex flex-col items-center p-6 bg-emerald-50 rounded-2xl shadow-sm border border-emerald-100 mx-2 relative group transition-all hover:shadow-md hover:-translate-y-1">
+                    <div class="w-16 h-16 rounded-full bg-white text-mdy-green flex items-center justify-center mb-6 group-hover:bg-mdy-green group-hover:text-white transition-all duration-300 shadow-sm border border-emerald-100/30 transform group-hover:scale-110">
+                        <i class="fas fa-users text-2xl"></i>
+                    </div>
+                    <h3 class="text-slate-800 font-heading font-extrabold text-base uppercase mb-3 tracking-wider text-center">Talento Especializado</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed max-w-[200px] text-center">Equipos bilingües con experiencia en industrias líderes y altos estándares de desempeño.</p>
+                </div>
+                <div class="flex flex-col items-center p-6 bg-emerald-50 rounded-2xl shadow-sm border border-emerald-100 mx-2 relative group transition-all hover:shadow-md hover:-translate-y-1">
+                    <div class="w-16 h-16 rounded-full bg-white text-mdy-green flex items-center justify-center mb-6 group-hover:bg-mdy-green group-hover:text-white transition-all duration-300 shadow-sm border border-emerald-100/30 transform group-hover:scale-110">
+                        <i class="fas fa-award text-2xl"></i>
+                    </div>
+                    <h3 class="text-slate-800 font-heading font-extrabold text-base uppercase mb-3 tracking-wider text-center">Calidad Garantizada</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed max-w-[200px] text-center">Procesos certificados y automatizados con IA, para monitoreo continuo y aseguramiento de resultados consistentes.</p>
+                </div>
+                <div class="flex flex-col items-center p-6 bg-emerald-50 rounded-2xl shadow-sm border border-emerald-100 mx-2 relative group transition-all hover:shadow-md hover:-translate-y-1">
+                    <div class="w-16 h-16 rounded-full bg-white text-mdy-green flex items-center justify-center mb-6 group-hover:bg-mdy-green group-hover:text-white transition-all duration-300 shadow-sm border border-emerald-100/30 transform group-hover:scale-110">
                         <i class="fas fa-chart-line text-2xl"></i>
                     </div>
-                    <h3 class="text-slate-800 font-heading font-extrabold text-base uppercase mb-3 tracking-wider">Foco en Resultados</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed max-w-[200px]">Trabajamos con indicadores claros y una cultura de mejora continua para generar impacto real.</p>
+                    <h3 class="text-slate-800 font-heading font-extrabold text-base uppercase mb-3 tracking-wider text-center">Foco en Resultados</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed max-w-[200px] text-center">Trabajamos con indicadores claros y una cultura de mejora continua para generar impacto real.</p>
                 </div>
-                <div class="flex flex-col items-center p-4 relative group lg:border-r lg:border-slate-100 last:border-0">
-                    <div class="w-16 h-16 rounded-full bg-emerald-50 text-mdy-green flex items-center justify-center mb-6 group-hover:bg-mdy-green group-hover:text-white transition-all duration-300 shadow-sm border border-emerald-100/30 transform group-hover:scale-110">
+                <div class="flex flex-col items-center p-6 bg-emerald-50 rounded-2xl shadow-sm border border-emerald-100 mx-2 relative group transition-all hover:shadow-md hover:-translate-y-1">
+                    <div class="w-16 h-16 rounded-full bg-white text-mdy-green flex items-center justify-center mb-6 group-hover:bg-mdy-green group-hover:text-white transition-all duration-300 shadow-sm border border-emerald-100/30 transform group-hover:scale-110">
                         <i class="fas fa-globe-americas text-2xl"></i>
                     </div>
-                    <h3 class="text-slate-800 font-heading font-extrabold text-base uppercase mb-3 tracking-wider">Presencia Regional</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed max-w-[200px]">Operaciones en Perú, Argentina, México y Colombia con la misma calidad MDY.</p>
+                    <h3 class="text-slate-800 font-heading font-extrabold text-base uppercase mb-3 tracking-wider text-center">Presencia Regional</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed max-w-[200px] text-center">Operaciones en Perú, Argentina, México y Colombia con la misma calidad MDY.</p>
                 </div>
             `;
             featuresMarquee.innerHTML = featuresHTML;
