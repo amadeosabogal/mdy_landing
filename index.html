@@ -253,41 +253,55 @@
         <!-- Navbar -->
         <nav id="navbar"
             class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent py-4 lg:py-6 opacity-0 -translate-y-full pointer-events-none">
-            <div class="container mx-auto px-8 lg:px-6 flex justify-between lg:justify-start items-center lg:gap-12">
+            <div class="container mx-auto px-8 lg:px-6 flex justify-between items-center">
                 <!-- Logo -->
-                <div class="flex items-center">
+                <div class="flex items-center z-10 w-48">
                     <a href="#">
                         <img src="./assets/logo.png" alt="MDY Contact Center & BPO"
                             class="h-20 md:h-24 w-auto object-contain" />
                     </a>
                 </div>
 
-                <!-- Desktop Top Links 
-                <div class="hidden lg:flex items-center space-x-1">
+                <!-- Desktop Top Links -->
+                <div class="hidden lg:flex flex-grow justify-center items-center space-x-2">
+                    <a href="#why-mdy"
+                        class="text-slate-700 hover:text-mdy-green text-sm font-semibold font-heading uppercase px-3 py-2 rounded-lg transition-all duration-300 hover:bg-slate-100/50">
+                        Por qué MDY
+                    </a>
                     <a href="#services"
-                        class="text-slate-700 hover:text-mdy-green text-sm font-semibold font-heading uppercase px-4 py-2 rounded-lg transition-all duration-300 hover:bg-slate-100/50">
+                        class="text-slate-700 hover:text-mdy-green text-sm font-semibold font-heading uppercase px-3 py-2 rounded-lg transition-all duration-300 hover:bg-slate-100/50">
                         Servicios
                     </a>
+                    <a href="#atencion-clientes"
+                        class="text-slate-700 hover:text-mdy-green text-sm font-semibold font-heading uppercase px-3 py-2 rounded-lg transition-all duration-300 hover:bg-slate-100/50">
+                        Atención al Cliente
+                    </a>
                     <a href="#tech"
-                        class="text-slate-700 hover:text-mdy-green text-sm font-semibold font-heading uppercase px-4 py-2 rounded-lg transition-all duration-300 hover:bg-slate-100/50">
+                        class="text-slate-700 hover:text-mdy-green text-sm font-semibold font-heading uppercase px-3 py-2 rounded-lg transition-all duration-300 hover:bg-slate-100/50">
                         Tecnología
                     </a>
                     <a href="#certifications"
-                        class="text-slate-700 hover:text-mdy-green text-sm font-semibold font-heading uppercase px-4 py-2 rounded-lg transition-all duration-300 hover:bg-slate-100/50">
+                        class="text-slate-700 hover:text-mdy-green text-sm font-semibold font-heading uppercase px-3 py-2 rounded-lg transition-all duration-300 hover:bg-slate-100/50">
                         Certificaciones
                     </a>
                     <a href="#contact"
-                        class="text-slate-700 hover:text-mdy-green text-sm font-semibold font-heading uppercase px-4 py-2 rounded-lg transition-all duration-300 hover:bg-slate-100/50">
+                        class="text-slate-700 hover:text-mdy-green text-sm font-semibold font-heading uppercase px-3 py-2 rounded-lg transition-all duration-300 hover:bg-slate-100/50">
                         Contacto
                     </a>
                 </div>
-                -->
 
-                <!-- Hamburger Button -->
-                <button id="menu-btn"
-                    class="lg:hidden w-12 h-12 bg-mdy-green flex items-center justify-center rounded hover:bg-mdy-green-dark transition-colors focus:outline-none shadow-lg transform hover:scale-105">
-                    <i class="fas fa-bars text-white text-2xl"></i>
-                </button>
+                <!-- Right Side CTA / Hamburger -->
+                <div class="flex items-center justify-end z-10 w-48">
+                    <!-- Desktop CTA -->
+                    <button class="open-drawer-action hidden lg:block bg-mdy-green hover:bg-mdy-green-dark text-white text-sm font-bold py-2.5 px-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 uppercase tracking-wide">
+                        Asesoría
+                    </button>
+                    <!-- Hamburger Button -->
+                    <button id="menu-btn"
+                        class="lg:hidden w-12 h-12 bg-mdy-green flex items-center justify-center rounded hover:bg-mdy-green-dark transition-colors focus:outline-none shadow-lg transform hover:scale-105">
+                        <i class="fas fa-bars text-white text-2xl"></i>
+                    </button>
+                </div>
             </div>
         </nav>
 
@@ -371,7 +385,7 @@
         </section>
 
         <!-- Features Section -->
-        <section class="bg-white py-16 relative text-gray-800">
+        <section id="why-mdy" class="bg-white py-16 relative text-gray-800">
             <div
                 class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-mdy-green-dark via-mdy-green to-emerald-400">
             </div>
@@ -445,7 +459,7 @@
         </section>
 
         <!-- Service 1: Atención a Clientes -->
-        <section class="py-20 bg-slate-50 overflow-hidden relative">
+        <section id="atencion-clientes" class="py-20 bg-slate-50 overflow-hidden relative">
             <div class="container mx-auto px-6 lg:px-12 relative z-10">
                 <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12">
                     <!-- Left: Content -->
@@ -1078,14 +1092,12 @@
 
             // Mobile Menu
             const menuItems = [
-                { title: 'NOSOTROS', href: '#about' },
-                { title: 'SOLUCIONES', href: '#services', hasDropdown: true },
-                { title: 'INDUSTRIA', href: '#', hasDropdown: true },
-                { title: 'DIFERENCIADORES DE VALOR', href: '#trust' },
-                { title: 'NUESTRA GENTE', href: '#' },
-                { title: 'SOLUCIONES VERTICALES', href: '#tech' },
+                { title: 'POR QUÉ MDY', href: '#why-mdy' },
+                { title: 'SERVICIOS', href: '#services', hasDropdown: true },
+                { title: 'ATENCIÓN AL CLIENTE', href: '#atencion-clientes' },
+                { title: 'TECNOLOGÍA', href: '#tech' },
+                { title: 'CERTIFICACIONES', href: '#certifications' },
                 { title: 'CONTACTO', href: '#contact' },
-                { title: 'ÚNETE', href: '#' },
             ];
 
             menuItems.forEach((item, index) => {
@@ -1467,7 +1479,7 @@
 
             const trustList = document.getElementById('trust-list');
             [
-                { bold: '3 de los 5', text: 'mayores proveedores de Telecomunicaciones del país' },
+                { bold: '3 de los 5', text: 'mayores proveedores de Telecomunicaciones en latinoamérica' },
                 { bold: '4 de las 7', text: 'aseguradoras y financieras más grandes del país' },
                 { bold: '', text: 'La mayor', extra: 'cadena farmacéutica', isGreen: true },
                 { bold: '', text: 'El líder de', extra: 'electrodomésticos y línea blanca', isGreen: true },
