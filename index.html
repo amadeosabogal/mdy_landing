@@ -84,6 +84,84 @@
             color: #7CC896;
         }
 
+        /* Franja de certificaciones bajo la portada */
+        .trust {
+            padding-block: 28px;
+        }
+
+        .trust-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .trust-label {
+            text-align: center;
+            line-height: 1.35;
+        }
+
+        .trust-label strong {
+            display: block;
+            font-size: .95rem;
+            font-weight: 600;
+            color: #141b21;
+        }
+
+        .trust-label span {
+            font-size: .85rem;
+            color: #64748b;
+        }
+
+        .trust-logos {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px 22px;
+        }
+
+        .trust-logos li {
+            width: 88px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: grayscale(1);
+            opacity: .7;
+            transition: filter .3s, opacity .3s;
+        }
+
+        .trust-logos li:hover {
+            filter: none;
+            opacity: 1;
+        }
+
+        .trust-logos img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        @media (min-width: 1024px) {
+            .trust-row {
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 48px;
+            }
+
+            .trust-label {
+                text-align: left;
+                flex-shrink: 0;
+            }
+
+            .trust-logos {
+                flex-wrap: nowrap;
+                justify-content: flex-end;
+                gap: 0 36px;
+            }
+        }
+
         /* 11. Aparicion suave al bajar (solo si hay JavaScript) */
         .reveal {
             opacity: 0;
@@ -191,6 +269,37 @@
         }
     </style>
     <link rel="stylesheet" href="./assets/styles.css">
+<!-- Al recargar, volver siempre al inicio -->
+<script>
+    (function () {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (nav && nav.type === 'reload') {
+            if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+            var top = function () { window.scrollTo(0, 0); };
+            top();
+            window.addEventListener('load', top);
+            window.addEventListener('pageshow', top);
+        }
+    })();
+</script>
+<!-- Efecto de escritura -->
+<script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('tw');
+        // Si el script no llega a cargar, el texto se muestra igual.
+        setTimeout(function () { if (!window.__tw) document.documentElement.classList.remove('tw'); }, 4000);
+    }
+</script>
+<style>
+    html.tw main h1 { opacity: 0; }
+    html.tw main h1 ~ * { opacity: 0; transform: translateY(10px); }
+    .tw-w { white-space: nowrap; }
+    .tw-c { position: relative; opacity: 0; }
+    .tw-c.on { opacity: 1; }
+    .tw-last::after { content: ""; position: absolute; left: 100%; top: .14em; width: .06em; min-width: 2px; height: .82em; margin-left: 2px; background: currentColor; animation: tw-blink 1s steps(1) infinite; }
+    @keyframes tw-blink { 50% { opacity: 0; } }
+</style>
 </head>
 
 <body>
@@ -312,6 +421,15 @@
             </div>
         </section>
 
+        <!-- Certificaciones -->
+        <section id="certifications" class="trust border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-6 trust-row" data-reveal>
+                <p class="trust-label"><strong>Nuestras certificaciones</strong><span>Calidad, seguridad y excelencia
+                        operativa</span></p>
+                <ul id="certifications-list" class="trust-logos"></ul>
+            </div>
+        </section>
+
         <!-- MDY en cifras -->
         <section id="stats-section" class="py-16 lg:py-20 border-b border-slate-200">
             <div class="max-w-7xl mx-auto px-6" data-reveal>
@@ -344,7 +462,7 @@
                     </div>
                     <div class="flex flex-col border-l border-slate-200 pl-5">
                         <dd class="text-4xl lg:text-5xl font-medium tracking-tight text-slate-900 tabular-nums"><span
-                                class="stat-number" data-value="6">6</span></dd>
+                                class="stat-number" data-value="7">7</span></dd>
                         <dt class="text-sm text-slate-500 mt-2">Certificaciones</dt>
                     </div>
                 </dl>
@@ -668,7 +786,7 @@
                 <div class="mt-8">
                     <button type="button"
                         class="cta-form w-full sm:w-auto bg-mdy-green hover:bg-mdy-green-dark text-white font-bold py-4 px-8 rounded-md shadow-lg transition-colors">
-                        Solicitar asesoría
+                        Planificar mi operación
                     </button>
                 </div>
             </div>
@@ -697,16 +815,6 @@
             </div>
         </section>
 
-        <!-- 06 Certificaciones -->
-        <section id="certifications" class="py-16 lg:py-20 border-y border-slate-200">
-            <div class="max-w-7xl mx-auto px-6" data-reveal>
-                <p class="kicker mb-4">Calidad, seguridad y excelencia operativa</p>
-                <h2 class="text-2xl lg:text-3xl font-semibold mb-10">Nuestras certificaciones</h2>
-                <div id="certifications-list" class="grid grid-cols-3 sm:grid-cols-4 justify-items-center gap-8 lg:flex lg:items-center lg:justify-between">
-                </div>
-            </div>
-        </section>
-
         <!-- 07 Presencia y capacidad operativa -->
         <section id="presence" class="py-24 lg:py-36 bg-mdy-mist">
             <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -729,7 +837,7 @@
                         </li>
                         <li class="border-t border-slate-300 py-6">
                             <p class="text-slate-600"><strong class="text-slate-900 font-semibold">Operación directa</strong> en
-                                México y Perú.</p>
+                                México.</p>
                         </li>
                         <li class="border-t border-slate-300 py-6">
                             <p class="text-slate-600"><strong class="text-slate-900 font-semibold">Capacidad de implementación y
@@ -738,15 +846,15 @@
                     </ul>
                     <button type="button"
                         class="cta-form w-full sm:w-auto bg-mdy-green hover:bg-mdy-green-dark text-white font-bold py-4 px-8 rounded-md shadow-md transition-colors">
-                        Solicitar asesoría
+                        Dimensionar mi operación
                     </button>
                 </div>
                 <div class="lg:col-span-5 flex flex-col items-center">
                     <div id="globe" class="relative w-full max-w-lg aspect-square">
                         <img data-globe-fallback src="https://mdybpo.com/wp-content/uploads/assets/mapa-puntos.png"
-                            alt="Mapa con la operación directa en México y Perú" loading="lazy"
+                            alt="Mapa con la operación en México" loading="lazy"
                             class="absolute inset-0 w-full h-full object-contain drop-shadow-2xl">
-                        <canvas role="img" aria-label="Globo terráqueo en 3D con la operación directa en México y Perú"
+                        <canvas role="img" aria-label="Globo terráqueo en 3D con la operación en México"
                             class="absolute inset-0 w-full h-full opacity-0 transition-opacity duration-700 cursor-grab touch-pan-y"></canvas>
                         <div data-lat="23" data-lon="-102"
                             class="absolute pointer-events-none -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300"
@@ -754,13 +862,6 @@
                             <span class="block w-4 h-4 rounded-full bg-mdy-mint border-[3px] border-white shadow-md"></span>
                             <span
                                 class="absolute left-1/2 -translate-x-1/2 top-6 bg-white text-slate-900 text-xs font-semibold px-2.5 py-1 rounded shadow-md">México</span>
-                        </div>
-                        <div data-lat="-12.05" data-lon="-77.04"
-                            class="absolute pointer-events-none -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300"
-                            style="top:63%; left:46%">
-                            <span class="block w-4 h-4 rounded-full bg-mdy-mint border-[3px] border-white shadow-md"></span>
-                            <span
-                                class="absolute left-1/2 -translate-x-1/2 top-6 bg-white text-slate-900 text-xs font-semibold px-2.5 py-1 rounded shadow-md">Perú</span>
                         </div>
                     </div>
                     <p id="globe-hint" class="text-xs text-slate-500 mt-2 opacity-0">Arrastra para girar el planeta.</p>
@@ -1207,12 +1308,105 @@
                 { file: 'logo-mpi.png', alt: 'PMI' },
             ];
             document.getElementById('certifications-list').innerHTML = certifications.map(cert => `
-                <div class="w-24 lg:w-28 h-14 flex items-center justify-center grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition duration-300">
-                    <img src="${base}logos/${cert.file}" alt="${cert.alt}" loading="lazy" class="max-w-full max-h-full object-contain">
-                </div>`).join('');
+                <li><img src="${base}logos/${cert.file}" alt="${cert.alt}" loading="lazy"></li>`).join('');
         });
     </script>
     <script src="./assets/globe.js" defer></script>
+<script>
+    /* Efecto de escritura: portada al cargar y títulos al llegar a ellos */
+    (() => {
+        if (!document.documentElement.classList.contains('tw')) return;
+        window.__tw = true;
+        const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+        // Cada letra queda en su sitio y se revela, así el texto no salta de línea mientras se escribe.
+        const prepare = (el) => {
+            const label = el.textContent.replace(/\s+/g, ' ').trim();
+            const chars = [];
+            const wrapper = document.createElement('span');
+            wrapper.setAttribute('aria-hidden', 'true');
+            wrapper.append(...el.childNodes);
+            const walk = (node) => [...node.childNodes].forEach(child => {
+                if (child.nodeType === 1) return walk(child);
+                if (child.nodeType !== 3) return;
+                const fragment = document.createDocumentFragment();
+                child.textContent.split(/(\s+)/).forEach(part => {
+                    if (!part) return;
+                    if (/^\s+$/.test(part)) return fragment.append(' ');
+                    const word = document.createElement('span');
+                    word.className = 'tw-w';
+                    [...part].forEach(letter => {
+                        const c = document.createElement('span');
+                        c.className = 'tw-c';
+                        c.textContent = letter;
+                        chars.push(c);
+                        word.append(c);
+                    });
+                    fragment.append(word);
+                });
+                child.replaceWith(fragment);
+            });
+            walk(wrapper);
+            el.append(wrapper);
+            el.setAttribute('aria-label', label);
+            return chars;
+        };
+
+        const type = (chars, base) => new Promise(resolve => {
+            let i = 0;
+            const step = () => {
+                if (i === chars.length) return resolve();
+                if (i) chars[i - 1].classList.remove('tw-last');
+                const c = chars[i++];
+                c.classList.add('on', 'tw-last');
+                const pause = /[,.;:]/.test(c.textContent) ? 220 : 0;
+                setTimeout(step, base * (0.55 + Math.random() * 0.9) + pause);
+            };
+            step();
+        });
+        const endCaret = (chars, ms) => setTimeout(() => chars[chars.length - 1].classList.remove('tw-last'), ms);
+
+        /* Portada: título, luego la frase, y el resto aparece suave */
+        const h1 = document.querySelector('main h1');
+        const sub = h1.nextElementSibling;
+        const rest = [];
+        for (let el = sub.nextElementSibling; el; el = el.nextElementSibling) rest.push(el);
+        const h1Chars = prepare(h1);
+        const subChars = prepare(sub);
+        h1.style.opacity = '1';
+        sub.style.opacity = '1';
+        sub.style.transform = 'none';
+
+        (async () => {
+            if (document.fonts) await document.fonts.ready;
+            await sleep(450);
+            await type(h1Chars, 38);
+            h1Chars[h1Chars.length - 1].classList.remove('tw-last');
+            await sleep(180);
+            await type(subChars, 32);
+            rest.forEach((el, i) => {
+                el.style.transition = `opacity .8s ease ${i * 0.14}s, transform .8s ease ${i * 0.14}s`;
+                el.style.opacity = '1';
+                el.style.transform = 'none';
+            });
+            endCaret(subChars, 2200);
+        })();
+
+        /* Títulos de sección: se escriben una vez, al llegar a ellos */
+        const skip = '#hero-form, #cifras, #stats-section, [role="dialog"], .form-card, .drawer';
+        const headings = new Map();
+        document.querySelectorAll('main h2').forEach(h2 => {
+            if (!h2.closest(skip)) headings.set(h2, prepare(h2));
+        });
+        const watcher = new IntersectionObserver((entries) => entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            watcher.unobserve(entry.target);
+            const chars = headings.get(entry.target);
+            type(chars, Math.min(32, Math.max(14, 1400 / chars.length))).then(() => endCaret(chars, 1400));
+        }), { threshold: 0.6 });
+        headings.forEach((_, h2) => watcher.observe(h2));
+    })();
+</script>
 </body>
 
 </html>

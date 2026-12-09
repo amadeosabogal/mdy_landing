@@ -14,7 +14,7 @@
     const rad = (deg) => deg * Math.PI / 180;
 
     const RADIUS = 0.9;                       // el margen restante es para la atmósfera
-    const HOME = { lon: -88, lat: 6 };        // vista inicial: México y Perú a la vista
+    const HOME = { lon: -102, lat: 14 };      // vista inicial: centrada en México
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const vertexSource = `
