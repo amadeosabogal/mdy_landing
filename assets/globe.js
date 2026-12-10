@@ -14,7 +14,7 @@
     const rad = (deg) => deg * Math.PI / 180;
 
     const RADIUS = 0.9;                       // el margen restante es para la atmósfera
-    const HOME = { lon: -102, lat: 14 };      // vista inicial: centrada en México
+    const HOME = { lon: -100, lat: 18 };      // vista inicial: centrada en México (Perú queda al borde)
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const vertexSource = `
@@ -105,6 +105,11 @@
         };
     }
 
+    // En pantallas táctiles no hay puntero: tocar el punto muestra u oculta su nombre.
+    markers.forEach((marker) => {
+        if (marker.hasAttribute('data-hover')) marker.addEventListener('click', () => marker.classList.toggle('is-open'));
+    });
+
     // Coloca cada etiqueta sobre su punto del planeta y la oculta cuando queda detrás.
     function placeMarkers(lon, lat) {
         markers.forEach((marker) => {
@@ -117,6 +122,7 @@
             marker.style.left = `${50 + x * RADIUS * 50}%`;
             marker.style.top = `${50 - y * RADIUS * 50}%`;
             marker.style.opacity = depth > 0.2 ? '1' : '0';
+            marker.style.pointerEvents = depth > 0.2 ? '' : 'none';
         });
     }
 
@@ -143,7 +149,7 @@
         const tick = (now) => {
             // Vaivén lento sobre América; tras arrastrar, espera y regresa suavemente.
             if (!drag && now - releasedAt > 3000) {
-                const sway = reducedMotion ? 0 : Math.sin((now - born) / 4200) * 16;
+                const sway = reducedMotion ? 0 : Math.sin((now - born) / 4200) * 8;
                 const delta = ((HOME.lon + sway - view.lon + 540) % 360) - 180;
                 view.lon += delta * 0.03;
                 view.lat += (HOME.lat - view.lat) * 0.03;

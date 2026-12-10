@@ -162,6 +162,32 @@
             }
         }
 
+        /* Servicios: tarjetas apiladas (como la version oscura) */
+        .svc { background: #0a1a13; color: #fff; border-top: 1px solid rgba(190, 235, 208, .11); }
+        .svc-stack { display: grid; gap: 28px; }
+        .svc-card { position: sticky; top: calc(96px + var(--i) * 18px); scroll-margin-top: calc(96px + var(--i) * 18px);
+            display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 40px;
+            background: linear-gradient(140deg, #11281d, #0c1e16 55%); border: 1px solid rgba(190, 235, 208, .11);
+            border-radius: 24px; padding: 26px 26px 26px 48px; box-shadow: 0 -18px 40px -24px rgba(0, 0, 0, .8); }
+        .svc-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 13px; background: #11281d; color: #7cc896; font-size: 1.1rem; margin-bottom: 24px; }
+        .svc-card h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 600; line-height: 1.1; margin-bottom: 14px; }
+        .svc-card p { color: #9fb5a9; line-height: 1.65; margin-bottom: 28px; }
+        .svc-btn { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: #fff; border: 1px solid rgba(124, 200, 150, .4); border-radius: 6px; padding: 12px 22px; transition: background-color .2s, border-color .2s; }
+        .svc-btn:hover { background: #247c42; border-color: #247c42; }
+        .svc-fig { aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #14513a; }
+        .svc-fig img { width: 100%; height: 100%; object-fit: cover; }
+        @media (max-width: 1023px) {
+            .svc-card { position: static; grid-template-columns: 1fr; gap: 24px; padding: 18px; }
+            .svc-fig { order: -1; }
+            .svc-card > div { padding: 0 8px 8px; }
+        }
+
+        /* Globo: el punto de Peru muestra su nombre solo al pasar el puntero */
+        .geo-pin { pointer-events: auto; cursor: pointer; }
+        .geo-pin::before { content: ""; position: absolute; inset: -12px; }
+        .geo-pin .geo-label { opacity: 0; transition: opacity .2s; }
+        .geo-pin:hover .geo-label, .geo-pin:focus-visible .geo-label, .geo-pin.is-open .geo-label { opacity: 1; }
+
         /* 11. Aparicion suave al bajar (solo si hay JavaScript) */
         .reveal {
             opacity: 0;
@@ -317,8 +343,8 @@
             <nav class="hidden lg:flex items-center gap-1 text-[13px] font-semibold text-slate-700 font-heading"
                 aria-label="Principal">
                 <a href="#why-mdy" class="px-2.5 py-2 rounded-md hover:text-mdy-green hover:bg-mdy-mist">Nosotros</a>
-                <a href="#services" class="px-2.5 py-2 rounded-md hover:text-mdy-green hover:bg-mdy-mist">Servicios</a>
                 <a href="#model" class="px-2.5 py-2 rounded-md hover:text-mdy-green hover:bg-mdy-mist">Cómo trabajamos</a>
+                <a href="#services" class="px-2.5 py-2 rounded-md hover:text-mdy-green hover:bg-mdy-mist">Servicios</a>
                 <a href="#tech" class="px-2.5 py-2 rounded-md hover:text-mdy-green hover:bg-mdy-mist">Tecnología</a>
                 <a href="#certifications"
                     class="px-2.5 py-2 rounded-md hover:text-mdy-green hover:bg-mdy-mist">Certificaciones</a>
@@ -347,8 +373,8 @@
         </div>
         <nav class="px-6 py-4 flex flex-col font-heading font-bold text-lg text-slate-700" aria-label="Móvil">
             <a href="#why-mdy" class="mobile-link py-4 border-b border-slate-100">Nosotros</a>
-            <a href="#services" class="mobile-link py-4 border-b border-slate-100">Servicios</a>
             <a href="#model" class="mobile-link py-4 border-b border-slate-100">Cómo trabajamos</a>
+            <a href="#services" class="mobile-link py-4 border-b border-slate-100">Servicios</a>
             <a href="#tech" class="mobile-link py-4 border-b border-slate-100">Tecnología</a>
             <a href="#certifications" class="mobile-link py-4 border-b border-slate-100">Certificaciones</a>
             <a href="#presence" class="mobile-link py-4 border-b border-slate-100">Presencia</a>
@@ -371,7 +397,7 @@
 
             <div class="relative max-w-7xl mx-auto px-6 py-12 lg:py-16 grid lg:grid-cols-12 gap-10 items-start">
                 <div class="min-w-0 lg:col-span-6 lg:sticky lg:top-32 lg:pt-8 rise">
-                    <p class="kicker kicker-light mb-6">MDY México | Contact Center &amp; BPO</p>
+                    <p class="kicker kicker-light mb-6">MDY | Contact Center &amp; BPO</p>
                     <h1 class="text-white text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.08] mb-6">
                         Soluciones de Contact Center y BPO para hacer crecer tu negocio.
                     </h1>
@@ -510,75 +536,6 @@
                         <p class="text-slate-600 leading-relaxed">Incorporamos tecnología propia, automatización e inteligencia artificial para fortalecer la gestión de tus procesos.</p>
                     </li>
                 </ol>
-            </div>
-        </section>
-
-        <!-- 03 Servicios -->
-        <section id="services" class="py-24 lg:py-36 bg-mdy-mist">
-            <div class="max-w-7xl mx-auto px-6">
-                <div class="max-w-2xl mb-16 lg:mb-24" data-reveal>
-                    <p class="kicker mb-5">Nuestros servicios</p>
-                    <h2 class="text-4xl lg:text-5xl font-semibold leading-tight">Soluciones especializadas para cada
-                        etapa de tu operación</h2>
-                </div>
-                <div class="space-y-20 lg:space-y-28">
-                    <article class="grid lg:grid-cols-12 gap-8 lg:gap-16 items-center" data-reveal>
-                        <div class="lg:col-span-7">
-                            <img src="./assets/servicio-atencion-cliente-new.jpg" alt="Agente de atención a clientes de MDY" loading="lazy"
-                                class="w-full aspect-video object-cover rounded-md">
-                        </div>
-                        <div class="lg:col-span-5">
-                            <h3 class="text-2xl lg:text-3xl font-semibold mb-4">Atención a clientes</h3>
-                            <p class="text-slate-600 text-lg leading-relaxed mb-8">Gestionamos las interacciones de tus clientes mediante atención humana y virtual, integrando diferentes canales para mejorar la calidad del servicio y la resolución de solicitudes.</p>
-                            <button type="button" data-service="Atención a clientes"
-                                class="cta-form font-semibold text-mdy-green border border-mdy-green hover:bg-mdy-green hover:text-white rounded-md py-3 px-6 transition-colors">
-                                Más información
-                            </button>
-                        </div>
-                    </article>
-                    <article class="grid lg:grid-cols-12 gap-8 lg:gap-16 items-center" data-reveal>
-                        <div class="lg:col-span-7 lg:order-2">
-                            <img src="./assets/servicio-ventas-new.jpg" alt="Asesor de ventas y telemarketing de MDY" loading="lazy"
-                                class="w-full aspect-video object-cover rounded-md">
-                        </div>
-                        <div class="lg:col-span-5">
-                            <h3 class="text-2xl lg:text-3xl font-semibold mb-4">Ventas y telemarketing</h3>
-                            <p class="text-slate-600 text-lg leading-relaxed mb-8">Potenciamos tus resultados comerciales mediante equipos especializados, estrategias de venta consultiva y tecnología orientada a incrementar las conversiones y generar nuevas oportunidades de negocio.</p>
-                            <button type="button" data-service="Ventas y telemarketing"
-                                class="cta-form font-semibold text-mdy-green border border-mdy-green hover:bg-mdy-green hover:text-white rounded-md py-3 px-6 transition-colors">
-                                Más información
-                            </button>
-                        </div>
-                    </article>
-                    <article class="grid lg:grid-cols-12 gap-8 lg:gap-16 items-center" data-reveal>
-                        <div class="lg:col-span-7">
-                            <img src="./assets/servicio-soporte-tecnico-new.jpg" alt="Especialista de soporte técnico de MDY" loading="lazy"
-                                class="w-full aspect-video object-cover rounded-md">
-                        </div>
-                        <div class="lg:col-span-5">
-                            <h3 class="text-2xl lg:text-3xl font-semibold mb-4">Soporte técnico</h3>
-                            <p class="text-slate-600 text-lg leading-relaxed mb-8">Brindamos asistencia técnica de niveles 1, 2 y 3, gestionando diagnósticos, incidencias y escalamientos para favorecer la continuidad de tus servicios.</p>
-                            <button type="button" data-service="Soporte técnico"
-                                class="cta-form font-semibold text-mdy-green border border-mdy-green hover:bg-mdy-green hover:text-white rounded-md py-3 px-6 transition-colors">
-                                Más información
-                            </button>
-                        </div>
-                    </article>
-                    <article class="grid lg:grid-cols-12 gap-8 lg:gap-16 items-center" data-reveal>
-                        <div class="lg:col-span-7 lg:order-2">
-                            <img src="./assets/servicio-cobranza-new.jpg" alt="Gestora de cobranzas de MDY" loading="lazy"
-                                class="w-full aspect-video object-cover rounded-md">
-                        </div>
-                        <div class="lg:col-span-5">
-                            <h3 class="text-2xl lg:text-3xl font-semibold mb-4">Cobranzas y recuperación de cartera</h3>
-                            <p class="text-slate-600 text-lg leading-relaxed mb-8">Optimizamos la recuperación de cartera mediante estrategias de cobranza preventiva, temprana, administrativa y especializada, adaptadas a los objetivos financieros de tu empresa.</p>
-                            <button type="button" data-service="Cobranzas y recuperación de cartera"
-                                class="cta-form font-semibold text-mdy-green border border-mdy-green hover:bg-mdy-green hover:text-white rounded-md py-3 px-6 transition-colors">
-                                Más información
-                            </button>
-                        </div>
-                    </article>
-                </div>
             </div>
         </section>
 
@@ -792,6 +749,63 @@
             </div>
         </section>
 
+        <!-- 03 Servicios -->
+        <section id="services" class="svc py-24 lg:py-36">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="max-w-2xl mb-12 lg:mb-16" data-reveal>
+                    <p class="kicker kicker-light mb-5">Nuestros servicios</p>
+                    <h2 class="text-4xl lg:text-5xl font-semibold leading-tight text-white">Soluciones especializadas para cada
+                        etapa de tu operación</h2>
+                </div>
+                <div class="svc-stack">
+                    <article class="svc-card" style="--i:0">
+                        <div>
+                            <span class="svc-icon"><i class="fa-solid fa-headset"></i></span>
+                            <h3>Atención a clientes</h3>
+                            <p>Gestionamos las interacciones de tus clientes mediante atención humana y virtual, integrando diferentes canales para mejorar la calidad del servicio y la resolución de solicitudes.</p>
+                            <button type="button" data-service="Atención a clientes" class="cta-form svc-btn">
+                                Más información <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <figure class="svc-fig"><img src="./assets/servicio-atencion-cliente-corp.jpg" alt="Agente de atención a clientes de MDY" loading="lazy" width="1376" height="768"></figure>
+                    </article>
+                    <article class="svc-card" style="--i:1">
+                        <div>
+                            <span class="svc-icon"><i class="fa-solid fa-chart-line"></i></span>
+                            <h3>Ventas y telemarketing</h3>
+                            <p>Potenciamos tus resultados comerciales mediante equipos especializados, estrategias de venta consultiva y tecnología orientada a incrementar las conversiones y generar nuevas oportunidades de negocio.</p>
+                            <button type="button" data-service="Ventas y telemarketing" class="cta-form svc-btn">
+                                Más información <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <figure class="svc-fig"><img src="./assets/servicio-ventas-corp.jpg" alt="Asesor de ventas y telemarketing de MDY" loading="lazy" width="1376" height="768"></figure>
+                    </article>
+                    <article class="svc-card" style="--i:2">
+                        <div>
+                            <span class="svc-icon"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                            <h3>Soporte técnico</h3>
+                            <p>Brindamos asistencia técnica de niveles 1, 2 y 3, gestionando diagnósticos, incidencias y escalamientos para favorecer la continuidad de tus servicios.</p>
+                            <button type="button" data-service="Soporte técnico" class="cta-form svc-btn">
+                                Más información <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <figure class="svc-fig"><img src="./assets/servicio-soporte-tecnico-corp.jpg" alt="Especialista de soporte técnico de MDY" loading="lazy" width="1376" height="768"></figure>
+                    </article>
+                    <article class="svc-card" style="--i:3">
+                        <div>
+                            <span class="svc-icon"><i class="fa-solid fa-hand-holding-dollar"></i></span>
+                            <h3>Cobranzas y recuperación de cartera</h3>
+                            <p>Optimizamos la recuperación de cartera mediante estrategias de cobranza preventiva, temprana, administrativa y especializada, adaptadas a los objetivos financieros de tu empresa.</p>
+                            <button type="button" data-service="Cobranzas y recuperación de cartera" class="cta-form svc-btn">
+                                Más información <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <figure class="svc-fig"><img src="./assets/servicio-cobranza-corp.jpg" alt="Gestora de cobranzas de MDY" loading="lazy" width="1376" height="768"></figure>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <!-- 05 Tecnología e innovación -->
         <section id="tech" class="py-24 lg:py-36">
             <div class="max-w-7xl mx-auto px-6">
@@ -806,9 +820,10 @@
                     <div id="tech-stage" role="tabpanel"
                         class="order-1 lg:order-2 lg:col-span-7 relative aspect-[4/3] rounded-md overflow-hidden bg-slate-100">
                         <div id="tech-badge"
-                            class="absolute z-10 right-3 bottom-3 sm:right-5 sm:bottom-5 w-28 sm:w-40 bg-white/95 rounded-md shadow-lg px-4 py-3 sm:px-5 sm:py-4 transition-opacity duration-300">
+                            class="absolute z-10 right-3 bottom-3 sm:right-5 sm:bottom-5 w-24 sm:w-36 transition-opacity duration-300">
                             <img src="https://mdybpo.com/wp-content/uploads/assets/logo-wimprove.svg"
-                                alt="Tecnología Wimprove" class="w-full h-auto">
+                                alt="Tecnología Wimprove" class="w-full h-auto"
+                                style="filter: drop-shadow(0 0 6px rgba(255,255,255,.95)) drop-shadow(0 0 2px rgba(255,255,255,.9))">
                         </div>
                     </div>
                 </div>
@@ -852,9 +867,9 @@
                 <div class="lg:col-span-5 flex flex-col items-center">
                     <div id="globe" class="relative w-full max-w-lg aspect-square">
                         <img data-globe-fallback src="https://mdybpo.com/wp-content/uploads/assets/mapa-puntos.png"
-                            alt="Mapa con la operación en México" loading="lazy"
+                            alt="Mapa con la operación en México y Perú" loading="lazy"
                             class="absolute inset-0 w-full h-full object-contain drop-shadow-2xl">
-                        <canvas role="img" aria-label="Globo terráqueo en 3D con la operación en México"
+                        <canvas role="img" aria-label="Globo terráqueo en 3D con la operación en México y Perú"
                             class="absolute inset-0 w-full h-full opacity-0 transition-opacity duration-700 cursor-grab touch-pan-y"></canvas>
                         <div data-lat="23" data-lon="-102"
                             class="absolute pointer-events-none -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300"
@@ -862,6 +877,13 @@
                             <span class="block w-4 h-4 rounded-full bg-mdy-mint border-[3px] border-white shadow-md"></span>
                             <span
                                 class="absolute left-1/2 -translate-x-1/2 top-6 bg-white text-slate-900 text-xs font-semibold px-2.5 py-1 rounded shadow-md">México</span>
+                        </div>
+                        <div data-lat="-12.05" data-lon="-77.04" data-hover tabindex="0" aria-label="Perú"
+                            class="geo-pin absolute -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300"
+                            style="top:63%; left:46%">
+                            <span class="block w-4 h-4 rounded-full bg-mdy-mint border-[3px] border-white shadow-md"></span>
+                            <span
+                                class="geo-label absolute left-1/2 -translate-x-1/2 top-6 bg-white text-slate-900 text-xs font-semibold px-2.5 py-1 rounded shadow-md">Perú</span>
                         </div>
                     </div>
                     <p id="globe-hint" class="text-xs text-slate-500 mt-2 opacity-0">Arrastra para girar el planeta.</p>
@@ -946,14 +968,10 @@
                 <div class="flex gap-3">
                     <a href="https://www.linkedin.com/company/mdycontactcenter/" target="_blank" rel="noopener noreferrer"
                         aria-label="LinkedIn" class="w-10 h-10 rounded-md bg-white/10 hover:bg-mdy-green hover:text-white flex items-center justify-center"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://www.facebook.com/Mdycontactcenterperu" target="_blank" rel="noopener noreferrer"
+                    <a href="https://www.facebook.com/MdyCustomerExperience/" target="_blank" rel="noopener noreferrer"
                         aria-label="Facebook" class="w-10 h-10 rounded-md bg-white/10 hover:bg-mdy-green hover:text-white flex items-center justify-center"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/mdy.contactcenter/" target="_blank" rel="noopener noreferrer"
+                    <a href="https://www.instagram.com/mdycustomerexperience" target="_blank" rel="noopener noreferrer"
                         aria-label="Instagram" class="w-10 h-10 rounded-md bg-white/10 hover:bg-mdy-green hover:text-white flex items-center justify-center"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.tiktok.com/@mdycontactcenter" target="_blank" rel="noopener noreferrer"
-                        aria-label="TikTok" class="w-10 h-10 rounded-md bg-white/10 hover:bg-mdy-green hover:text-white flex items-center justify-center"><i class="fab fa-tiktok"></i></a>
-                    <a href="https://twitter.com/mdybpo" target="_blank" rel="noopener noreferrer" aria-label="X"
-                        class="w-10 h-10 rounded-md bg-white/10 hover:bg-mdy-green hover:text-white flex items-center justify-center"><i class="fab fa-x-twitter"></i></a>
                 </div>
             </div>
             <div class="lg:col-span-4">

@@ -41,7 +41,7 @@ svg = base64.b64encode((repo / "assets/logo-mdy-blanco.svg").read_bytes()).decod
 html = swap(html, "./assets/logo-mdy-blanco.svg", "data:image/svg+xml;base64," + svg)
 html = swap(html, 'src="hero_call_center.png"', 'src="' + jpeg("hero_call_center.png", 75) + '"')
 for name in ("atencion-cliente", "ventas", "soporte-tecnico", "cobranza"):
-    path = f"assets/servicio-{name}-new.jpg"
+    path = f"assets/servicio-{name}-corp.jpg"
     html = swap(html, "./" + path, jpeg(path, 78))
 
 # 3. Igual que la version WordPress anterior: plantilla de pagina, sin CSP y sin
