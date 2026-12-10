@@ -164,6 +164,7 @@
 
         /* Servicios: tarjetas apiladas (como la version oscura) */
         .svc { background: #0a1a13; color: #fff; border-top: 1px solid rgba(190, 235, 208, .11); }
+        .svc-head { margin-bottom: clamp(56px, 7vw, 96px); }
         .svc-stack { display: grid; gap: 28px; }
         .svc-card { position: sticky; top: calc(96px + var(--i) * 18px); scroll-margin-top: calc(96px + var(--i) * 18px);
             display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 40px;
@@ -752,7 +753,7 @@
         <!-- 03 Servicios -->
         <section id="services" class="svc py-24 lg:py-36">
             <div class="max-w-7xl mx-auto px-6">
-                <div class="max-w-2xl mb-12 lg:mb-16" data-reveal>
+                <div class="svc-head max-w-2xl" data-reveal>
                     <p class="kicker kicker-light mb-5">Nuestros servicios</p>
                     <h2 class="text-4xl lg:text-5xl font-semibold leading-tight text-white">Soluciones especializadas para cada
                         etapa de tu operación</h2>
