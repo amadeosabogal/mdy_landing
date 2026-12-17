@@ -4,8 +4,6 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://www.googletagmanager.com https://www.google-analytics.com https://webforms.pipedrive.com https://*.pipedriveassets.com https://wimprove.com https://ajax.googleapis.com https://*.hs-scripts.com https://*.hs-analytics.net https://*.hs-banner.com https://*.hsadspixel.net https://*.hscollectedforms.net https://googleads.g.doubleclick.net https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://google.com https://gstatic.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://translate.googleapis.com https://www.gstatic.com https://bunny.net https://webforms.pipedrive.com https://*.pipedriveassets.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com https://bunny.net https://cdnjs.cloudflare.com; connect-src 'self' https://webforms.pipedrive.com https://*.pipedriveassets.com https://www.google-analytics.com https://wimprove.com https://www.google.com https://google.com https://stats.g.doubleclick.net https://*.hs-scripts.com https://*.hs-analytics.net https://*.hscollectedforms.net https://hubspot.com https://translate-pa.googleapis.com https://translate.googleapis.com; frame-src 'self' https://webforms.pipedrive.com https://www.googletagmanager.com https://*.hubspot.com https://translate.google.com https://google.com https://recaptcha.google.com; worker-src 'self' blob:; media-src 'self' blob: https://mdybpo.com; object-src 'none';">
     <title>MDY México | Contact Center &amp; BPO</title>
     <link rel="icon" type="image/png" href="./assets/logo.png" />
     <!-- Google Tag Manager -->
@@ -28,12 +26,6 @@
         gtag('config', 'AW-16896924390');
     </script>
 
-    <!-- Event snippet for Form - Landing Nueva conversion page -->
-    <script>
-        gtag('event', 'conversion', {
-            'send_to': 'AW-16896924390/jN_cCJP51vUbEOa1ivk-'
-        });
-    </script>
     <meta name="description"
         content="MDY México: soluciones de Contact Center y BPO con talento especializado, tecnología propia e Inteligencia Artificial. Menos costos, más resultados." />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
@@ -320,12 +312,40 @@
 </script>
 <style>
     html.tw main h1 { opacity: 0; }
-    html.tw main h1 ~ * { opacity: 0; transform: translateY(10px); }
     .tw-w { white-space: nowrap; }
     .tw-c { position: relative; opacity: 0; }
     .tw-c.on { opacity: 1; }
     .tw-last::after { content: ""; position: absolute; left: 100%; top: .14em; width: .06em; min-width: 2px; height: .82em; margin-left: 2px; background: currentColor; animation: tw-blink 1s steps(1) infinite; }
     @keyframes tw-blink { 50% { opacity: 0; } }
+
+    /* Confirmación de envío (se muestra con ?gracias=1; ver README) */
+    .thx { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; overflow-y: auto; background: #fff; }
+    .thx[hidden] { display: none; }
+    .thx-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 5rem; flex-shrink: 0; padding: 0 1.5rem; border-bottom: 1px solid #f1f5f9; }
+    .thx-bar img { height: 3.5rem; width: auto; display: block; }
+    .thx-close { width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: #f1f5f9; color: #64748b; cursor: pointer; }
+    .thx-body { flex: 1; display: grid; gap: 2.5rem; align-items: center; width: 100%; max-width: 80rem; margin: 0 auto; padding: 2.5rem 1.5rem; overflow: hidden; }
+    @media (min-width: 1024px) { .thx-body { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+    .thx-text { position: relative; z-index: 10; }
+    .thx-kicker { display: block; margin: 0 0 .5rem; font-size: .8125rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #64748b; }
+    .thx h2 { margin: 0 0 1.75rem; font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -.01em; text-transform: uppercase; color: #11231b; }
+    .thx-rule { position: relative; width: 100%; max-width: 28rem; height: 1.5px; margin-bottom: 1.5rem; }
+    .thx-rule::before { content: ""; position: absolute; top: 0; right: 0; left: -100vw; height: 1.5px; background: #d1d5db; }
+    .thx p { margin: 0 0 2rem; max-width: 28rem; font-size: 1.125rem; line-height: 1.65; color: #475569; }
+    .thx-back { display: inline-flex; align-items: center; gap: .75rem; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; font-size: .9375rem; letter-spacing: .08em; text-transform: uppercase; color: #247C42; transition: color .3s; }
+    .thx-back:hover { color: #1C6234; }
+    .thx-arrow { width: 2.25rem; height: 2.25rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #e8f3ec; border: 1px solid #cfe6d6; font-size: .8rem; transition: background .3s, color .3s; }
+    .thx-back:hover .thx-arrow { background: #247C42; color: #fff; }
+    .thx-art { position: relative; display: flex; justify-content: center; width: 100%; max-width: 34rem; margin: 0 auto; }
+    @media (min-width: 1024px) { .thx-art { justify-content: flex-end; } }
+    .thx-art img { position: relative; z-index: 10; display: block; width: 100%; height: auto; max-height: 33rem; object-fit: contain; }
+    .thx-circle, .thx-rect { position: absolute; z-index: 1; }
+    .thx-circle { width: 20rem; height: 20rem; bottom: -5%; left: 2%; border-radius: 50%; background: #7CC896; opacity: .35; }
+    .thx-rect { width: 12rem; height: 22rem; bottom: 12%; right: 8%; border-radius: 2px; background: #247C42; opacity: .9; }
+    @media (max-width: 640px) {
+        .thx-circle { width: 13.75rem; height: 13.75rem; left: 0; bottom: 0; }
+        .thx-rect { width: 8.75rem; height: 15.5rem; right: 5%; bottom: 10%; }
+    }
 </style>
 </head>
 
@@ -440,7 +460,7 @@
                         </div>
                         <div class="pipedrive-light-filter hero-form-frame">
                             <div class="pipedriveWebForms"
-                                data-pd-webforms="https://webforms.pipedrive.com/f/2ZabWiLeNsSaD2AQuisnoa1REgRR1zCcPL0WiVT6msfl6EoGK4sphzXLu6rYyZkf9">
+                                data-pd-lazy="https://webforms.pipedrive.com/f/2ZabWiLeNsSaD2AQuisnoa1REgRR1zCcPL0WiVT6msfl6EoGK4sphzXLu6rYyZkf9">
                             </div>
                         </div>
                     </div>
@@ -480,7 +500,7 @@
                     <div class="flex flex-col border-l border-slate-200 pl-5">
                         <dd class="text-4xl lg:text-5xl font-medium tracking-tight text-slate-900 tabular-nums"><span
                                 class="stat-number" data-value="8">8</span></dd>
-                        <dt class="text-sm text-slate-500 mt-2">Países</dt>
+                        <dt class="text-sm text-slate-500 mt-2">Experiencia operativa en más de 8 países</dt>
                     </div>
                     <div class="flex flex-col border-l border-slate-200 pl-5">
                         <dd class="text-4xl lg:text-5xl font-medium tracking-tight text-slate-900 tabular-nums">+<span
@@ -905,21 +925,15 @@
                     <p class="text-slate-300 leading-relaxed">Cuéntanos qué necesita tu empresa y nuestro equipo
                         comercial se pondrá en contacto contigo para desarrollar una solución adaptada a tus
                         requerimientos.</p>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                     <button type="button"
-                        class="cta-form md:hidden w-full bg-mdy-green text-white font-bold py-4 rounded-md shadow-lg">
+                        class="cta-form mt-8 w-full sm:w-auto bg-mdy-green text-white font-bold py-4 px-8 rounded-md shadow-lg">
                         Solicitar asesoría
                     </button>
-                    <div class="hidden md:block lg:col-span-7 min-w-0 bg-slate-900/95 border border-white/10 p-8 rounded-xl shadow-2xl">
-                        <div class="pipedriveWebForms"
-                            data-pd-webforms="https://webforms.pipedrive.com/f/2ZabWiLeNsSaD2AQuisnoa1REgRR1zCcPL0WiVT6msfl6EoGK4sphzXLu6rYyZkf9">
-                        </div>
-                    </div>
+                </div>
 
-                    <div class="lg:col-span-5 space-y-8 lg:sticky lg:top-28">
-                        <div class="border-t border-white/15 pt-5">
+                <div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                        <div class="lg:col-span-4 border-t border-white/15 pt-5">
                             <div>
                                 <h3 class="text-mdy-mint font-medium text-sm mb-3">Teléfono</h3>
                                 <ul class="space-y-2">
@@ -929,14 +943,14 @@
                                 </ul>
                             </div>
                         </div>
-                        <div class="border-t border-white/15 pt-5">
+                        <div class="lg:col-span-4 border-t border-white/15 pt-5">
                             <div class="min-w-0">
                                 <h3 class="text-mdy-mint font-medium text-sm mb-2">Correo</h3>
                                 <a href="mailto:alejandrina.solari@mdybpo.com"
                                     class="hover:text-mdy-mint break-all">alejandrina.solari@mdybpo.com</a>
                             </div>
                         </div>
-                        <div class="border-t border-white/15 pt-5">
+                        <div class="lg:col-span-4 border-t border-white/15 pt-5">
                             <div>
                                 <h3 class="text-mdy-mint font-medium text-sm mb-2">Corporativo
                                 </h3>
@@ -1007,6 +1021,31 @@
         </div>
     </footer>
 
+    <!-- Confirmación de envío: el formulario de Pipedrive redirige a esta página con ?gracias=1 -->
+    <div id="thanks" class="thx" role="dialog" aria-modal="true" aria-labelledby="thx-title" hidden>
+        <div class="thx-bar">
+            <img src="https://mdybpo.com/wp-content/uploads/assets/logo.png" alt="MDY Contact Center &amp; BPO">
+            <button type="button" class="thx-close" data-thx-close aria-label="Cerrar"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="thx-body">
+            <div class="thx-text">
+                <span class="thx-kicker">Datos registrados</span>
+                <h2 id="thx-title">Mensaje enviado</h2>
+                <div class="thx-rule"></div>
+                <p>Uno de nuestros asesores se pondrá en contacto contigo pronto.</p>
+                <button type="button" class="thx-back" data-thx-close>
+                    <span>Volver al inicio</span>
+                    <span class="thx-arrow"><i class="fas fa-arrow-right"></i></span>
+                </button>
+            </div>
+            <div class="thx-art">
+                <div class="thx-circle"></div>
+                <div class="thx-rect"></div>
+                <img src="https://mdybpo.com/wp-content/uploads/2022/10/contacto.png" alt="Asesores de MDY Contact Center" loading="lazy">
+            </div>
+        </div>
+    </div>
+
     <!-- Drawer del formulario (solo celulares) -->
     <div id="drawer-backdrop"
         class="md:hidden fixed inset-0 bg-slate-900/60 z-[65] opacity-0 pointer-events-none transition-opacity duration-300">
@@ -1031,7 +1070,7 @@
                 hidden></p>
             <div class="pipedrive-light-filter">
                 <div class="pipedriveWebForms"
-                    data-pd-webforms="https://webforms.pipedrive.com/f/2ZabWiLeNsSaD2AQuisnoa1REgRR1zCcPL0WiVT6msfl6EoGK4sphzXLu6rYyZkf9">
+                    data-pd-lazy="https://webforms.pipedrive.com/f/2ZabWiLeNsSaD2AQuisnoa1REgRR1zCcPL0WiVT6msfl6EoGK4sphzXLu6rYyZkf9">
                 </div>
             </div>
         </div>
@@ -1054,14 +1093,6 @@
                     element.classList.add('reveal');
                     revealObserver.observe(element);
                 });
-            }
-
-            /* ===== Formulario Pipedrive ===== */
-            if (!document.querySelector('script[src="https://webforms.pipedrive.com/f/loader"]')) {
-                const script = document.createElement('script');
-                script.src = 'https://webforms.pipedrive.com/f/loader';
-                script.async = true;
-                document.body.appendChild(script);
             }
 
             /* ===== Navbar y menú móvil ===== */
@@ -1088,7 +1119,26 @@
             let highlightTimer;
             let drawerOpener = null;
 
+            /* ===== Formulario Pipedrive =====
+               Hay dos contenedores (portada en escritorio, panel en celular) pero solo se carga el que el
+               visitante puede ver. Cada uno guarda su dirección en data-pd-lazy; al activarlo pasa a
+               data-pd-webforms y el cargador de Pipedrive crea el iframe. */
+            const heroBox = document.querySelector('#hero-form .pipedriveWebForms');
+            const drawerBox = document.querySelector('#contact-drawer .pipedriveWebForms');
+            const loadForm = (box) => {
+                if (!box || box.dataset.pdWebforms) return;
+                box.dataset.pdWebforms = box.dataset.pdLazy;
+                // El cargador solo busca formularios al ejecutarse: se vuelve a lanzar para el recién activado.
+                const previous = document.querySelector('script[src="https://webforms.pipedrive.com/f/loader"]');
+                if (previous) previous.remove();
+                const script = document.createElement('script');
+                script.src = 'https://webforms.pipedrive.com/f/loader';
+                script.async = true;
+                document.body.appendChild(script);
+            };
+
             const setDrawer = (open) => {
+                if (open) loadForm(drawerBox);
                 backdrop.classList.toggle('pointer-events-none', !open);
                 backdrop.classList.toggle('opacity-0', !open);
                 drawer.classList.toggle('translate-y-full', !open);
@@ -1129,7 +1179,11 @@
             });
             closeDrawerBtn.addEventListener('click', closeDrawer);
             backdrop.addEventListener('click', closeDrawer);
-            phone.addEventListener('change', () => setDrawer(false));
+            if (!phone.matches) loadForm(heroBox);
+            phone.addEventListener('change', () => {
+                setDrawer(false);
+                if (!phone.matches) loadForm(heroBox);
+            });
             document.addEventListener('keydown', (e) => {
                 if (e.key !== 'Escape') return;
                 if (!drawer.classList.contains('invisible')) closeDrawer();
@@ -1332,6 +1386,36 @@
     </script>
     <script src="./assets/globe.js" defer></script>
 <script>
+    /* Confirmación de envío. Pipedrive redirige a esta página con ?gracias=1: aquí se muestra el mensaje y se envía
+       la conversión de Google Ads. Es el único sitio donde se envía; abrir la landing normal no cuenta nada. */
+    (() => {
+        const thanks = document.getElementById('thanks');
+        const params = new URLSearchParams(location.search);
+        if (!thanks || !params.has('gracias')) return;
+
+        if (typeof gtag === 'function') {
+            gtag('event', 'conversion', { 'send_to': 'AW-16896924390/jN_cCJP51vUbEOa1ivk-' });
+        }
+
+        // Se quita el parámetro de la dirección: si el visitante recarga, no se repite la conversión.
+        params.delete('gracias');
+        const query = params.toString();
+        history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+
+        const root = document.documentElement;
+        const close = () => {
+            thanks.hidden = true;
+            root.classList.remove('overflow-hidden');
+            window.scrollTo(0, 0);
+        };
+        thanks.hidden = false;
+        root.classList.add('overflow-hidden');
+        thanks.querySelectorAll('[data-thx-close]').forEach(button => button.addEventListener('click', close));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !thanks.hidden) close(); });
+        thanks.querySelector('.thx-back').focus();
+    })();
+</script>
+<script>
     /* Efecto de escritura: portada al cargar y títulos al llegar a ellos */
     (() => {
         if (!document.documentElement.classList.contains('tw')) return;
@@ -1385,30 +1469,16 @@
         });
         const endCaret = (chars, ms) => setTimeout(() => chars[chars.length - 1].classList.remove('tw-last'), ms);
 
-        /* Portada: título, luego la frase, y el resto aparece suave */
+        /* Portada: solo el título se escribe. La frase, el botón y el resto se ven desde el inicio. */
         const h1 = document.querySelector('main h1');
-        const sub = h1.nextElementSibling;
-        const rest = [];
-        for (let el = sub.nextElementSibling; el; el = el.nextElementSibling) rest.push(el);
         const h1Chars = prepare(h1);
-        const subChars = prepare(sub);
         h1.style.opacity = '1';
-        sub.style.opacity = '1';
-        sub.style.transform = 'none';
 
         (async () => {
             if (document.fonts) await document.fonts.ready;
             await sleep(450);
             await type(h1Chars, 38);
-            h1Chars[h1Chars.length - 1].classList.remove('tw-last');
-            await sleep(180);
-            await type(subChars, 32);
-            rest.forEach((el, i) => {
-                el.style.transition = `opacity .8s ease ${i * 0.14}s, transform .8s ease ${i * 0.14}s`;
-                el.style.opacity = '1';
-                el.style.transform = 'none';
-            });
-            endCaret(subChars, 2200);
+            endCaret(h1Chars, 1400);
         })();
 
         /* Títulos de sección: se escriben una vez, al llegar a ellos */

@@ -1,20 +1,30 @@
 """Genera index-wordpress.html (un solo archivo) a partir de index.html.
 
 Uso:  python3 tools/build-wordpress.py
-Requiere macOS (usa `sips` para comprimir las imagenes).
+Funciona en cualquier sistema. Requiere Python 3 y Pillow:
+    pip install -r tools/requirements.txt
 """
-import base64, pathlib, re, subprocess, tempfile
+import base64, io, pathlib, re, sys
+
+try:
+    from PIL import Image
+except ImportError:
+    sys.exit("Falta Pillow. Instalarlo con:  pip install -r tools/requirements.txt")
 
 repo = pathlib.Path(__file__).resolve().parent.parent
-tmp = pathlib.Path(tempfile.mkdtemp())
 server = "https://mdybpo.com/wp-content/uploads/assets/"
 
 def jpeg(src, quality):
-    out = tmp / (pathlib.Path(src).stem + ".q.jpg")
-    subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", str(quality),
-                    str(repo / src), "--out", str(out)], check=True, capture_output=True)
-    data = out.read_bytes()
-    print(f"  {src}: {(repo / src).stat().st_size // 1024} KB -> {len(data) // 1024} KB")
+    """Imagen como JPEG en base64. Si recomprimirla no la hace mas ligera (ya era un
+    JPEG bien comprimido), se usa el archivo original tal cual."""
+    path = repo / src
+    original = path.read_bytes()
+    buffer = io.BytesIO()
+    Image.open(path).convert("RGB").save(buffer, "JPEG", quality=quality, optimize=True)
+    data = buffer.getvalue()
+    if path.suffix.lower() in (".jpg", ".jpeg") and len(data) >= len(original):
+        data = original
+    print(f"  {src}: {len(original) // 1024} KB -> {len(data) // 1024} KB")
     return "data:image/jpeg;base64," + base64.b64encode(data).decode()
 
 def swap(text, old, new, count=1):
@@ -39,17 +49,20 @@ html = swap(html, '<script src="./assets/globe.js" defer></script>', f"<script>\
 html = swap(html, "./assets/logo.png", server + "logo.png", 3)
 svg = base64.b64encode((repo / "assets/logo-mdy-blanco.svg").read_bytes()).decode()
 html = swap(html, "./assets/logo-mdy-blanco.svg", "data:image/svg+xml;base64," + svg)
-html = swap(html, 'src="hero_call_center.png"', 'src="' + jpeg("hero_call_center.png", 75) + '"')
+# Calidades de Pillow (su escala no es la de sips): 90 conserva la fidelidad del hero
+# (~41 dB frente al PNG) y 85 deja las imagenes de servicios casi iguales a sus originales.
+html = swap(html, 'src="hero_call_center.png"', 'src="' + jpeg("hero_call_center.png", 90) + '"')
 for name in ("atencion-cliente", "ventas", "soporte-tecnico", "cobranza"):
     path = f"assets/servicio-{name}-corp.jpg"
-    html = swap(html, "./" + path, jpeg(path, 78))
+    html = swap(html, "./" + path, jpeg(path, 85))
 
-# 3. Igual que la version WordPress anterior: plantilla de pagina, sin CSP y sin
-#    conversion al cargar (la conversion la envia la pagina de gracias).
-html, n = re.subn(r'[ \t]*<meta http-equiv="Content-Security-Policy"\s+content="[^"]*"\s*/?>\n', "", html)
-assert n == 1
-html, n = re.subn(r"[ \t]*<!-- Event snippet for Form[^>]*-->\s*<script>\s*gtag\('event', 'conversion'.*?</script>\n", "", html, flags=re.S)
-assert n == 1
+# 3. Igual que la version WordPress anterior: plantilla de pagina.
+#    index.html no lleva CSP (va como cabecera del servidor, ver README).
+#    La conversion de Google Ads solo puede enviarse dentro del bloque de la
+#    confirmacion (?gracias), nunca al cargar la pagina.
+assert "Content-Security-Policy" not in html, "la CSP va como cabecera del servidor, no en el HTML (ver README)"
+assert html.count("'conversion'") == 1 and re.search(r"has\('gracias'\)[\s\S]{0,400}'conversion'", html), \
+    "la conversion solo puede enviarse dentro del bloque ?gracias (ver README)"
 html = "<?php /* Template Name: My Static Page */ ?>\n" + html
 
 assert html.count("<?") == 1
