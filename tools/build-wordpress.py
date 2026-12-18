@@ -58,11 +58,14 @@ for name in ("atencion-cliente", "ventas", "soporte-tecnico", "cobranza"):
 
 # 3. Igual que la version WordPress anterior: plantilla de pagina.
 #    index.html no lleva CSP (va como cabecera del servidor, ver README).
-#    La conversion de Google Ads solo puede enviarse dentro del bloque de la
-#    confirmacion (?gracias), nunca al cargar la pagina.
+#    La conversion de Google Ads solo se envia desde gracias.html, nunca desde
+#    la landing: ni index.html ni index-wordpress.html pueden contenerla.
 assert "Content-Security-Policy" not in html, "la CSP va como cabecera del servidor, no en el HTML (ver README)"
-assert html.count("'conversion'") == 1 and re.search(r"has\('gracias'\)[\s\S]{0,400}'conversion'", html), \
-    "la conversion solo puede enviarse dentro del bloque ?gracias (ver README)"
+assert "'conversion'" not in html, "la landing no puede enviar la conversion de Google Ads: va solo en gracias.html (ver README)"
+gracias = (repo / "gracias.html").read_text(encoding="utf-8")
+assert gracias.count("'conversion'") == 1, "gracias.html debe enviar la conversion una sola vez"
+assert 'name="robots" content="noindex' in gracias, "gracias.html debe llevar noindex"
+assert "cdn.tailwindcss.com" not in gracias and "onerror" not in gracias
 html = "<?php /* Template Name: My Static Page */ ?>\n" + html
 
 assert html.count("<?") == 1

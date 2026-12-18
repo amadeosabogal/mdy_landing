@@ -317,35 +317,6 @@
     .tw-c.on { opacity: 1; }
     .tw-last::after { content: ""; position: absolute; left: 100%; top: .14em; width: .06em; min-width: 2px; height: .82em; margin-left: 2px; background: currentColor; animation: tw-blink 1s steps(1) infinite; }
     @keyframes tw-blink { 50% { opacity: 0; } }
-
-    /* Confirmación de envío (se muestra con ?gracias=1; ver README) */
-    .thx { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; overflow-y: auto; background: #fff; }
-    .thx[hidden] { display: none; }
-    .thx-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 5rem; flex-shrink: 0; padding: 0 1.5rem; border-bottom: 1px solid #f1f5f9; }
-    .thx-bar img { height: 3.5rem; width: auto; display: block; }
-    .thx-close { width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: #f1f5f9; color: #64748b; cursor: pointer; }
-    .thx-body { flex: 1; display: grid; gap: 2.5rem; align-items: center; width: 100%; max-width: 80rem; margin: 0 auto; padding: 2.5rem 1.5rem; overflow: hidden; }
-    @media (min-width: 1024px) { .thx-body { grid-template-columns: 1fr 1fr; gap: 2rem; } }
-    .thx-text { position: relative; z-index: 10; }
-    .thx-kicker { display: block; margin: 0 0 .5rem; font-size: .8125rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #64748b; }
-    .thx h2 { margin: 0 0 1.75rem; font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -.01em; text-transform: uppercase; color: #11231b; }
-    .thx-rule { position: relative; width: 100%; max-width: 28rem; height: 1.5px; margin-bottom: 1.5rem; }
-    .thx-rule::before { content: ""; position: absolute; top: 0; right: 0; left: -100vw; height: 1.5px; background: #d1d5db; }
-    .thx p { margin: 0 0 2rem; max-width: 28rem; font-size: 1.125rem; line-height: 1.65; color: #475569; }
-    .thx-back { display: inline-flex; align-items: center; gap: .75rem; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; font-size: .9375rem; letter-spacing: .08em; text-transform: uppercase; color: #247C42; transition: color .3s; }
-    .thx-back:hover { color: #1C6234; }
-    .thx-arrow { width: 2.25rem; height: 2.25rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #e8f3ec; border: 1px solid #cfe6d6; font-size: .8rem; transition: background .3s, color .3s; }
-    .thx-back:hover .thx-arrow { background: #247C42; color: #fff; }
-    .thx-art { position: relative; display: flex; justify-content: center; width: 100%; max-width: 34rem; margin: 0 auto; }
-    @media (min-width: 1024px) { .thx-art { justify-content: flex-end; } }
-    .thx-art img { position: relative; z-index: 10; display: block; width: 100%; height: auto; max-height: 33rem; object-fit: contain; }
-    .thx-circle, .thx-rect { position: absolute; z-index: 1; }
-    .thx-circle { width: 20rem; height: 20rem; bottom: -5%; left: 2%; border-radius: 50%; background: #7CC896; opacity: .35; }
-    .thx-rect { width: 12rem; height: 22rem; bottom: 12%; right: 8%; border-radius: 2px; background: #247C42; opacity: .9; }
-    @media (max-width: 640px) {
-        .thx-circle { width: 13.75rem; height: 13.75rem; left: 0; bottom: 0; }
-        .thx-rect { width: 8.75rem; height: 15.5rem; right: 5%; bottom: 10%; }
-    }
 </style>
 </head>
 
@@ -1021,31 +992,6 @@
         </div>
     </footer>
 
-    <!-- Confirmación de envío: el formulario de Pipedrive redirige a esta página con ?gracias=1 -->
-    <div id="thanks" class="thx" role="dialog" aria-modal="true" aria-labelledby="thx-title" hidden>
-        <div class="thx-bar">
-            <img src="https://mdybpo.com/wp-content/uploads/assets/logo.png" alt="MDY Contact Center &amp; BPO">
-            <button type="button" class="thx-close" data-thx-close aria-label="Cerrar"><i class="fas fa-times"></i></button>
-        </div>
-        <div class="thx-body">
-            <div class="thx-text">
-                <span class="thx-kicker">Datos registrados</span>
-                <h2 id="thx-title">Mensaje enviado</h2>
-                <div class="thx-rule"></div>
-                <p>Uno de nuestros asesores se pondrá en contacto contigo pronto.</p>
-                <button type="button" class="thx-back" data-thx-close>
-                    <span>Volver al inicio</span>
-                    <span class="thx-arrow"><i class="fas fa-arrow-right"></i></span>
-                </button>
-            </div>
-            <div class="thx-art">
-                <div class="thx-circle"></div>
-                <div class="thx-rect"></div>
-                <img src="https://mdybpo.com/wp-content/uploads/2022/10/contacto.png" alt="Asesores de MDY Contact Center" loading="lazy">
-            </div>
-        </div>
-    </div>
-
     <!-- Drawer del formulario (solo celulares) -->
     <div id="drawer-backdrop"
         class="md:hidden fixed inset-0 bg-slate-900/60 z-[65] opacity-0 pointer-events-none transition-opacity duration-300">
@@ -1385,36 +1331,6 @@
         });
     </script>
     <script src="./assets/globe.js" defer></script>
-<script>
-    /* Confirmación de envío. Pipedrive redirige a esta página con ?gracias=1: aquí se muestra el mensaje y se envía
-       la conversión de Google Ads. Es el único sitio donde se envía; abrir la landing normal no cuenta nada. */
-    (() => {
-        const thanks = document.getElementById('thanks');
-        const params = new URLSearchParams(location.search);
-        if (!thanks || !params.has('gracias')) return;
-
-        if (typeof gtag === 'function') {
-            gtag('event', 'conversion', { 'send_to': 'AW-16896924390/jN_cCJP51vUbEOa1ivk-' });
-        }
-
-        // Se quita el parámetro de la dirección: si el visitante recarga, no se repite la conversión.
-        params.delete('gracias');
-        const query = params.toString();
-        history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
-
-        const root = document.documentElement;
-        const close = () => {
-            thanks.hidden = true;
-            root.classList.remove('overflow-hidden');
-            window.scrollTo(0, 0);
-        };
-        thanks.hidden = false;
-        root.classList.add('overflow-hidden');
-        thanks.querySelectorAll('[data-thx-close]').forEach(button => button.addEventListener('click', close));
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !thanks.hidden) close(); });
-        thanks.querySelector('.thx-back').focus();
-    })();
-</script>
 <script>
     /* Efecto de escritura: portada al cargar y títulos al llegar a ellos */
     (() => {

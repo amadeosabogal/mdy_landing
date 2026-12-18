@@ -4,11 +4,11 @@ Landing page de MDY México (Contact Center & BPO): diseño claro, formulario en
 
 ## Qué se despliega en WordPress
 
-Solo **`index-wordpress.html`**. Es un archivo autocontenido: lleva dentro los estilos, el globo con su textura y las imágenes que no están en el servidor.
+Dos archivos: **`index-wordpress.html`** (la landing) y **`gracias.html`** (la página de confirmación tras enviar el formulario). Ambos son autocontenidos: la landing lleva dentro los estilos, el globo con su textura y las imágenes que no están en el servidor; `gracias.html` solo enlaza a recursos que ya están en `mdybpo.com`.
 
-Es una plantilla de página (`Template Name: My Static Page`, primera línea del archivo).
+`index-wordpress.html` es una plantilla de página (`Template Name: My Static Page`, primera línea del archivo). `gracias.html` es HTML completo sin cabecera de WordPress: confirmar con quien publica si va como archivo estático del servidor o como plantilla de página.
 
-No hay página de gracias aparte: la confirmación de envío vive dentro de la propia landing (ver «Confirmación de envío y conversión»).
+La conversión de Google Ads se envía solo desde `gracias.html` (ver «Confirmación de envío y conversión»).
 
 ## Archivos
 
@@ -16,6 +16,7 @@ No hay página de gracias aparte: la confirmación de envío vive dentro de la p
 |---|---|
 | `index.html` | Versión de trabajo. Aquí se hacen los cambios. |
 | `index-wordpress.html` | Se genera a partir de `index.html`. No editar a mano. |
+| `gracias.html` | Página de confirmación. Es el único sitio que envía la conversión de Google Ads. Se publica tal cual; el build solo la comprueba. |
 | `styles/input.css`, `tailwind.config.js` | Origen de los estilos (Tailwind 3). |
 | `assets/styles.css` | Estilos compilados que usa `index.html`. |
 | `assets/globe.js`, `assets/earth.jpg` | Globo 3D (WebGL sin librerías) y su textura. |
@@ -48,18 +49,16 @@ La página necesita conexión a:
 
 ## Confirmación de envío y conversión
 
-Al enviar el formulario, Pipedrive redirige a la propia landing con `?gracias=1`. Entonces la página (en `index.html`, bloque «Confirmación de envío»):
+Al enviar el formulario, Pipedrive redirige a **`gracias.html`**, publicada en el servidor. Esa página muestra «Mensaje enviado» y envía la conversión de Google Ads (única vez en todo el proyecto). La landing no envía ninguna conversión: el build falla si `'conversion'` aparece en `index.html`, y también si falta (o se repite) en `gracias.html` o si pierde el `noindex`.
 
-1. muestra el mensaje «Mensaje enviado» (la capa `#thanks`; «Volver al inicio» o `Esc` la cierran),
-2. envía la conversión de Google Ads (única vez en todo el proyecto),
-3. quita `?gracias` de la dirección, para que recargar la página no repita la conversión.
+**Configuración necesaria en Pipedrive** (al publicar): en el formulario, la redirección tras el envío debe ser la dirección pública de `gracias.html`.
 
-**Configuración necesaria en Pipedrive** (al publicar): en el formulario, la redirección tras el envío debe ser `<dirección de la landing>?gracias=1`.
+**Pendiente al publicar:** en `gracias.html` hay dos enlaces marcados `PENDIENTE` (el logo y «Volver al inicio») que hoy apuntan a `https://mdybpo.com/`; sustituirlos por la dirección de la landing.
 
-Cosas a validar con quien administra Google Ads y Tag Manager:
+Cosas a tener en cuenta:
 
-- Si el contenedor `GTM-TMQCBXQF` tiene disparadores que dependan de la dirección de la antigua página de gracias (por ejemplo «la ruta contiene gracias»), ya no coincidirán: ahora la dirección es la de la landing más `?gracias=1`.
-- Quien abra la landing con `?gracias=1` a mano (o desde un favorito) cuenta una conversión, igual que antes ocurría al abrir la página de gracias directamente.
+- La página lleva `noindex, nofollow` para que no aparezca en buscadores. Aun así, cada vez que se abre, o se recarga, cuenta una conversión: no abrirla a mano en producción.
+- Si el contenedor `GTM-TMQCBXQF` tiene disparadores ligados a la dirección de la página de gracias, comprobar que la ruta de la nueva coincide y que no se cuenta la conversión dos veces (aquí ya la envía la propia página).
 
 ## Seguridad: política de contenido (CSP)
 
@@ -93,9 +92,9 @@ Mientras exista `unsafe-inline` y Google Tag Manager pueda cargar scripts, la CS
 ## Antes de probar
 
 - Las etiquetas de Google (`GTM-TMQCBXQF`, `AW-16896924390`) son reales: abrir la página registra visitas.
-- La conversión de Google Ads solo se envía cuando la dirección lleva `?gracias=1` (ver «Confirmación de envío y conversión»). Abrir la landing normal no cuenta nada; el build falla si la conversión aparece fuera de ese bloque.
+- La conversión de Google Ads solo se envía desde `gracias.html`. Abrir la landing no cuenta nada; **abrir `gracias.html` sí cuenta una conversión real**.
 - El globo no carga si se abre `index.html` con doble clic (el navegador bloquea la textura); se ve el mapa de respaldo. Usar un servidor local o `index-wordpress.html`.
-- Después de publicar, hacer un envío de prueba del formulario y confirmar que vuelve a la landing con el mensaje «Mensaje enviado».
+- Después de publicar, hacer un envío de prueba del formulario y confirmar que llega a `gracias.html` con el mensaje «Mensaje enviado».
 
 ## Créditos
 
