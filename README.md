@@ -4,7 +4,7 @@ Landing page de MDY México (Contact Center & BPO): diseño claro, formulario en
 
 ## Qué se despliega en WordPress
 
-Dos archivos: **`index-wordpress.html`** (la landing) y **`gracias.html`** (la página de confirmación tras enviar el formulario). Ambos son autocontenidos: la landing lleva dentro los estilos, el globo con su textura y las imágenes que no están en el servidor; `gracias.html` solo enlaza a recursos que ya están en `mdybpo.com`.
+Dos archivos: **`index-wordpress.html`** (la landing) y **`gracias.html`** (la página de confirmación tras enviar el formulario). La landing lleva dentro los estilos y el código del globo; todas sus imágenes, incluida la textura del globo, se cargan por URL desde `mdybpo.com/wp-content/uploads/assets/` (el único recurso incrustado es el logo SVG del encabezado, minúsculo). `gracias.html` también enlaza a recursos de `mdybpo.com`.
 
 `index-wordpress.html` es una plantilla de página (`Template Name: My Static Page`, primera línea del archivo). `gracias.html` es HTML completo sin cabecera de WordPress: confirmar con quien publica si va como archivo estático del servidor o como plantilla de página.
 
