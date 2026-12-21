@@ -31,7 +31,7 @@ La conversión de Google Ads se envía solo desde `gracias.html` (ver «Confirma
    npx tailwindcss@3.4.17 -i styles/input.css -o assets/styles.css --minify
    ```
 
-3. Regenerar el archivo de WordPress (cualquier sistema; requiere Python 3 y Pillow, `pip install -r tools/requirements.txt`):
+3. Regenerar el archivo de WordPress (cualquier sistema; solo requiere Python 3):
 
    ```bash
    python3 tools/build-wordpress.py
@@ -43,7 +43,7 @@ Si el script se detiene con un `AssertionError`, es que cambió alguna imagen o 
 
 La página necesita conexión a:
 
-- `mdybpo.com/wp-content/uploads/assets/`: videos, logo, certificaciones, logo de Wimprove y mapa de respaldo.
+- `mdybpo.com/wp-content/uploads/assets/`: videos, logo, certificaciones, logo de Wimprove, mapa de respaldo, la foto del globo (`earth.jpg`), la imagen de portada (`hero_call_center.jpg`) y las 4 imágenes de servicios (`servicio-*-corp.jpg`). Van enlazadas por URL, no incrustadas: para cambiar una hay que subirla de nuevo con el mismo nombre.
 - Pipedrive (formulario de contacto).
 - Google Fonts, Font Awesome (cdnjs) y flagcdn (banderas).
 
